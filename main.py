@@ -15,7 +15,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200
+    line = LINE.strip()
+    assert 1 <= len(line) <= 200, "entry must be 1-200 characters"
+    assert "\n" not in line and "\r" not in line, "entry must be one line"
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
@@ -28,9 +30,9 @@ def main() -> None:
         os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(line + "\n")
     os.chmod(path, 0o644)
-    print(LINE)
+    print(line)
 
 
 if __name__ == "__main__":
